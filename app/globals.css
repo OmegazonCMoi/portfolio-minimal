@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist);
+}
+
+/* The custom cursor (components/cursor.tsx) replaces the native one only after it mounts on a fine pointer. */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none;
+}
+
+/* Label text swap: the old text slides out upward while the new one slides in from below. */
+@keyframes cursor-label-in {
+  from {
+    opacity: 0;
+    transform: translateY(80%);
+    filter: blur(2px);
+  }
+}
+@keyframes cursor-label-out {
+  to {
+    opacity: 0;
+    transform: translateY(-80%);
+    filter: blur(2px);
+  }
+}
+
+/* SVG mask instead of corner-shape: squircle, which only Chromium supports */
+@utility squircle {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 22C0 4 4 0 22 0H78C96 0 100 4 100 22V78C100 96 96 100 78 100H22C4 100 0 96 0 78Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
