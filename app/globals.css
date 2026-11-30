@@ -1,32 +1,66 @@
 @import "tailwindcss";
 
+/* Dark theme: the neutral scale (and white) is redefined, so every utility already used turns over with no per-element
+   variants. Set by the class on <html> (layout.tsx / components/preferences.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html.dark {
+  color-scheme: dark;
+  --color-white: #070708;
+  --color-neutral-50: #171717;
+  --color-neutral-100: #1c1c1d;
+  --color-neutral-200: #2a2a2b;
+  --color-neutral-300: #3a3a3b;
+  --color-neutral-400: #6b6b6d;
+  --color-neutral-500: #8f8f92;
+  --color-neutral-600: #a8a8ab;
+  --color-neutral-700: #c4c4c7;
+  --color-neutral-800: #dcdcde;
+  --color-neutral-900: #ececee;
+  --color-neutral-950: #fafafa;
+}
+/* Language switch: the page blurs away fast, comes back slowly (components/preferences.tsx). */
+main {
+  transition: opacity 0.45s ease, filter 0.45s ease;
+}
+html[data-switching] main {
+  opacity: 0;
+  filter: blur(8px);
+  transition-duration: 0.2s;
+}
+body {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
 @theme {
   --font-sans: var(--font-geist);
 }
 
-/* The custom cursor (components/cursor.tsx) replaces the native one only after it mounts on a fine pointer. */
+/* The custom cursor (components/cursor.tsx) swaps the system cursor's image only after it mounts on a fine pointer. */
 html.custom-cursor,
 html.custom-cursor * {
-  cursor: none;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M5 5 21 11.5 11.5 21Z' fill='%23fff' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M5 5 21 11.5 11.5 21Z' fill='%23111' stroke='%23111' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, default;
+}
+html.custom-cursor.cursor-pressed,
+html.custom-cursor.cursor-pressed * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg transform='translate(5 5) scale(.85) translate(-5 -5)'%3E%3Cpath d='M5 5 21 11.5 11.5 21Z' fill='%23fff' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M5 5 21 11.5 11.5 21Z' fill='%23111' stroke='%23111' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E") 4 4, default;
 }
 
-/* Label text swap: the old text slides out upward while the new one slides in from below. */
+/* Label text swap: both parts travel along the pointer's heading (--dx/--dy), set per swap by cursor.tsx. */
 @keyframes cursor-label-in {
   from {
     opacity: 0;
-    transform: translateY(80%);
-    filter: blur(2px);
+    transform: translate(calc(var(--dx) * var(--in) * 1px), calc(var(--dy) * var(--in) * 1px));
   }
 }
 @keyframes cursor-label-out {
   to {
     opacity: 0;
-    transform: translateY(-80%);
-    filter: blur(2px);
+    transform: translate(calc(var(--dx) * var(--out) * -1px), calc(var(--dy) * var(--out) * -1px));
   }
 }
 
-/* SVG mask instead of corner-shape: squircle, which only Chromium supports */
+/* Rounded-corner mask drawn at the portrait's own size (128x160, w-32 h-40), superellipse corners: stretching a square path made them oval. */
 @utility squircle {
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 22C0 4 4 0 22 0H78C96 0 100 4 100 22V78C100 96 96 100 78 100H22C4 100 0 96 0 78Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 160'%3E%3Cpath d='M0 25L0.03 22.27L0.12 20.36L0.27 18.68L0.48 17.13L0.76 15.69L1.09 14.34L1.48 13.06L1.93 11.85L2.44 10.7L3 9.61L3.63 8.59L4.31 7.62L5.05 6.71L5.85 5.85L6.71 5.05L7.62 4.31L8.59 3.63L9.61 3L10.7 2.44L11.85 1.93L13.06 1.48L14.34 1.09L15.69 0.76L17.13 0.48L18.68 0.27L20.36 0.12L22.27 0.03L25 0L103 0L105.73 0.03L107.64 0.12L109.32 0.27L110.87 0.48L112.31 0.76L113.66 1.09L114.94 1.48L116.15 1.93L117.3 2.44L118.39 3L119.41 3.63L120.38 4.31L121.29 5.05L122.15 5.85L122.95 6.71L123.69 7.62L124.37 8.59L125 9.61L125.56 10.7L126.07 11.85L126.52 13.06L126.91 14.34L127.24 15.69L127.52 17.13L127.73 18.68L127.88 20.36L127.97 22.27L128 25L128 135L127.97 137.73L127.88 139.64L127.73 141.32L127.52 142.87L127.24 144.31L126.91 145.66L126.52 146.94L126.07 148.15L125.56 149.3L125 150.39L124.37 151.41L123.69 152.38L122.95 153.29L122.15 154.15L121.29 154.95L120.38 155.69L119.41 156.37L118.39 157L117.3 157.56L116.15 158.07L114.94 158.52L113.66 158.91L112.31 159.24L110.87 159.52L109.32 159.73L107.64 159.88L105.73 159.97L103 160L25 160L22.27 159.97L20.36 159.88L18.68 159.73L17.13 159.52L15.69 159.24L14.34 158.91L13.06 158.52L11.85 158.07L10.7 157.56L9.61 157L8.59 156.37L7.62 155.69L6.71 154.95L5.85 154.15L5.05 153.29L4.31 152.38L3.63 151.41L3 150.39L2.44 149.3L1.93 148.15L1.48 146.94L1.09 145.66L0.76 144.31L0.48 142.87L0.27 141.32L0.12 139.64L0.03 137.73L0 135Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }

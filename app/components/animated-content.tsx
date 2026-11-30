@@ -1,11 +1,11 @@
 'use client';
 // From React Bits (reactbits.dev/c/animations/animated-content). Change: skips the animation for content already seen
-// when the home page restores its scroll position (see home-scroll.tsx).
+// when the home page restores its scroll position (see scroll-restore.tsx).
 
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { getEntryViewTop, getRestoreY } from './home-scroll';
+import { getEntryViewTop, getRestoreY } from './scroll-restore';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -61,8 +61,8 @@ const AnimatedContent = ({
   distance = 100,
   direction = 'vertical',
   reverse = false,
-  duration = 0.8,
-  ease = 'power3.out',
+  duration = 1.2,
+  ease = 'power2.out',
   initialOpacity = 0,
   animateOpacity = true,
   scale = 1,
@@ -195,9 +195,9 @@ const AnimatedContent = ({
       // the scroll trigger must not start it before its turn in the cascade
       let held = inView;
       if (inView) {
-        // cascade by position on screen: 0.1s at the top to ~0.45s at the bottom
+        // cascade by position on screen: 0.15s at the top to ~0.75s at the bottom
         const fromTop = (top - viewTop) / window.innerHeight;
-        gsap.delayedCall(0.1 + Math.max(0, fromTop) * 0.35, () => {
+        gsap.delayedCall(0.15 + Math.max(0, fromTop) * 0.6, () => {
           held = false;
           tl.play();
         });

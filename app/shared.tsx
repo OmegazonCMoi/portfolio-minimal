@@ -2,6 +2,7 @@ import * as si from "simple-icons";
 import type { SimpleIcon } from "simple-icons";
 import AnimatedContent from "./components/animated-content";
 import { PreviewItem } from "./components/preview-item";
+import { ProjectLink } from "./components/project-link";
 
 export const tech = {
   next: { label: "Next.js", icon: si.siNextdotjs },
@@ -101,15 +102,31 @@ export const skills: { group: string; items: Tech[] }[] = [
   { group: "CMS & ERP", items: ["wix", "wordpress", "odoo"] },
 ];
 
+export const kindEn: Record<string, string> = { Personnel: "Personal", Professionnel: "Professional", Scolaire: "School" };
+export const groupEn: Record<string, string> = { "Bases de données": "Databases", Déploiement: "Deployment", Outils: "Tools" };
+
 export const projects: {
   name: string;
   href: string;
   kind: string;
   desc: string;
+  en: string;
   stack: Tech[];
   image?: string;
   featured?: boolean;
+  // kept on /projets, left out of the home page
+  homeHidden?: boolean;
 }[] = [
+  {
+    name: "Plume",
+    image: "/projects/plume.jpg",
+    featured: true,
+    href: "https://helloplume.app",
+    kind: "Personnel",
+    desc: "Un client mail à deux interfaces : classique (dossiers, liste, lecture) ou en conversations façon messagerie. Web et mobile.",
+    en: "A mail client with two interfaces: classic (folders, list, reading) or messaging-style conversations. Web and mobile.",
+    stack: ["next", "react", "ts", "tailwind", "supabase", "upstash", "expo"],
+  },
   {
     name: "Mivyn",
     image: "/projects/mivyn.jpg",
@@ -117,40 +134,8 @@ export const projects: {
     href: "https://getmivyn.app",
     kind: "Personnel",
     desc: "Rassemble Spotify, Apple Music et Deezer dans un lecteur unique avec une vraie platine vinyle. Playlists, albums et titres likés dans une seule bibliothèque.",
+    en: "Brings Spotify, Apple Music and Deezer together in a single player with a real vinyl turntable. Playlists, albums and liked tracks in one library.",
     stack: ["next", "react", "ts", "tailwind", "vercel"],
-  },
-  {
-    name: "FMenoni",
-    image: "/projects/fmenoni.jpg",
-    href: "https://fmenoni.com",
-    kind: "Personnel",
-    desc: "Le site de ma société de développement web.",
-    stack: ["next", "ts", "tailwind", "vercel"],
-  },
-  {
-    name: "Groupe Mermoz",
-    image: "/projects/mermoz.jpg",
-    featured: true,
-    href: "https://www.groupe-mermoz.fr/",
-    kind: "Professionnel",
-    desc: "Site vitrine réalisé pendant mon stage de 2 mois chez Groupe Mermoz.",
-    stack: ["wix"],
-  },
-  {
-    name: "Excel Formatter",
-    image: "/projects/formatter.jpg",
-    href: "https://converter-ten-delta.vercel.app/",
-    kind: "Professionnel",
-    desc: "Un outil pour formater des numéros de téléphone dans Excel.",
-    stack: ["next", "ts", "tailwind", "vercel"],
-  },
-  {
-    name: "Excel to JSON",
-    image: "/projects/exceljson.jpg",
-    href: "https://excel-to-json-pi.vercel.app/",
-    kind: "Professionnel",
-    desc: "Un outil pour convertir des fichiers Excel en JSON.",
-    stack: ["next", "ts", "tailwind", "vercel"],
   },
   {
     name: "Minimalist Projects",
@@ -159,6 +144,44 @@ export const projects: {
     href: "https://my-projects-fabmen.vercel.app",
     kind: "Personnel",
     desc: "Un site qui regroupe de petits projets minimalistes.",
+    en: "A site gathering small minimalist projects.",
+    stack: ["next", "ts", "tailwind", "vercel"],
+  },
+  {
+    name: "FMenoni",
+    image: "/projects/fmenoni.jpg",
+    href: "https://fmenoni.com",
+    kind: "Personnel",
+    desc: "Le site de ma société de développement web.",
+    en: "The website of my web development company.",
+    stack: ["next", "ts", "tailwind", "vercel"],
+  },
+  {
+    name: "Groupe Mermoz",
+    homeHidden: true,
+    image: "/projects/mermoz.jpg",
+    href: "https://www.groupe-mermoz.fr/",
+    kind: "Professionnel",
+    desc: "Site vitrine réalisé pendant mon stage de 2 mois chez Groupe Mermoz.",
+    en: "Showcase website built during my 2-month internship at Groupe Mermoz.",
+    stack: ["wix"],
+  },
+  {
+    name: "Excel Formatter",
+    image: "/projects/formatter.jpg",
+    href: "https://converter-ten-delta.vercel.app/",
+    kind: "Professionnel",
+    desc: "Un outil pour formater des numéros de téléphone dans Excel.",
+    en: "A tool to format phone numbers in Excel.",
+    stack: ["next", "ts", "tailwind", "vercel"],
+  },
+  {
+    name: "Excel to JSON",
+    image: "/projects/exceljson.jpg",
+    href: "https://excel-to-json-pi.vercel.app/",
+    kind: "Professionnel",
+    desc: "Un outil pour convertir des fichiers Excel en JSON.",
+    en: "A tool to convert Excel files to JSON.",
     stack: ["next", "ts", "tailwind", "vercel"],
   },
   {
@@ -167,33 +190,25 @@ export const projects: {
     href: "https://fcb25.vercel.app/",
     kind: "Scolaire",
     desc: "Le site du forum de cybersécurité.",
+    en: "The cybersecurity forum website.",
     stack: ["next", "tailwind"],
-  },
-  {
-    name: "GSB Frais",
-    href: "https://github.com/OmegazonCMoi/GSB-Frais",
-    kind: "Scolaire",
-    desc: "Application web de gestion de frais réalisée au lycée.",
-    stack: ["symfony", "php"],
-  },
-  {
-    name: "Projet Picasso",
-    href: "https://drive.google.com/file/d/14IT3vKqPMpCcYsrKGQhpID7extAsoHsM/view?usp=sharing",
-    kind: "Scolaire",
-    desc: "Application web développée pour le lycée.",
-    stack: ["html", "css", "php", "sql"],
   },
 ];
 
 export const link =
   "underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-current";
 
+const isNeutral = (hex: string) => {
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return Math.max(r, g, b) - Math.min(r, g, b) < 24 && (r + g + b < 3 * 70 || r + g + b > 3 * 230);
+};
+
 export function Badge({ id }: { id: Tech }) {
   const { label, icon } = tech[id];
   return (
     <span className="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 px-2 py-0.5 text-xs text-neutral-600">
-      {/* white brand icons (Better Auth) would vanish on the white page */}
-      <svg viewBox="0 0 24 24" className="size-3" fill={icon.hex === "FFFFFF" ? "#000" : `#${icon.hex}`} aria-hidden>
+      {/* black and white brand icons (Next.js, Better Auth) take the text colour, so they show on either theme */}
+      <svg viewBox="0 0 24 24" className="size-3" fill={isNeutral(icon.hex) ? "currentColor" : `#${icon.hex}`} aria-hidden>
         <path d={icon.path} />
       </svg>
       {label}
@@ -216,7 +231,7 @@ export function Reveal(props: React.ComponentProps<typeof AnimatedContent>) {
   return <AnimatedContent distance={24} blur={6} once={false} {...props} />;
 }
 
-export function Section({ title, children }: { title: string; children: React.ReactNode }) {
+export function Section({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
   return (
     <section className="mt-16">
       <Reveal>
@@ -236,7 +251,7 @@ export function Row({
 }: {
   id?: string;
   title: React.ReactNode;
-  date: string;
+  date: React.ReactNode;
   children?: React.ReactNode;
   preview?: { src: string; alt: string };
 }) {
@@ -254,7 +269,7 @@ export function Row({
       {content}
     </PreviewItem>
   ) : (
-    <li id={id} className="scroll-mt-24">
+    <li id={id} className="relative scroll-mt-24">
       {content}
     </li>
   );
@@ -271,7 +286,7 @@ export function slug(name: string) {
     .replace(/^-|-$/g, "");
 }
 
-export function ProjectList({ items, previews = false }: { items: typeof projects; previews?: boolean }) {
+export function ProjectList({ items, lang, previews = false }: { items: typeof projects; lang: "fr" | "en"; previews?: boolean }) {
   return (
     <ul className="space-y-8">
       {items.map((p) => (
@@ -279,14 +294,14 @@ export function ProjectList({ items, previews = false }: { items: typeof project
           key={p.name}
           id={slug(p.name)}
           title={
-            <a href={p.href} data-cursor="Voir le site" target="_blank" rel="noreferrer" className={link}>
+            <ProjectLink href={`/projets/${slug(p.name)}`} hint={lang === "fr" ? "Voir le projet" : "View project"} className={link}>
               {p.name}
-            </a>
+            </ProjectLink>
           }
-          date={p.kind}
+          date={lang === "fr" ? p.kind : (kindEn[p.kind] ?? p.kind)}
           preview={previews && p.image ? { src: p.image, alt: p.name } : undefined}
         >
-          <p className="text-neutral-600">{p.desc}</p>
+          <p className="text-neutral-600">{lang === "fr" ? p.desc : p.en}</p>
           <Badges items={p.stack} />
         </Row>
       ))}

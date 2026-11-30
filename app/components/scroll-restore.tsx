@@ -2,7 +2,8 @@
 
 import { useLayoutEffect } from "react";
 
-const KEY = "home-scroll";
+// One saved position per list page ("home", "projets"), each put back when the visitor returns to that same page.
+const keyOf = (id: string) => `${id}-scroll`;
 
 // Scroll position being restored on this page view, read by AnimatedContent to skip what was already seen.
 let restoreY: number | null = null;
@@ -17,20 +18,20 @@ export function getEntryViewTop() {
   return 0;
 }
 
-// Called when leaving the home page for /projets.
-export function saveHomeScroll() {
+// Called when leaving a list page (home or /projets) for a project or the list.
+export function saveScroll(id: string) {
   try {
-    sessionStorage.setItem(KEY, String(window.scrollY));
+    sessionStorage.setItem(keyOf(id), String(window.scrollY));
   } catch {}
 }
 
-// Puts the visitor back where they were, whether they come back with the browser or the "Retour" link.
+// Puts the visitor back where they were on this page, whether they come back with the browser or the "Retour" link.
 // Must render before the animated content: its layout effect has to set restoreY before theirs run.
-export function HomeScrollRestore() {
+export function ScrollRestore({ id }: { id: string }) {
   useLayoutEffect(() => {
     let y: string | null = null;
     try {
-      y = sessionStorage.getItem(KEY);
+      y = sessionStorage.getItem(keyOf(id));
     } catch {}
     if (y === null) return;
     const top = Number(y);
@@ -43,7 +44,7 @@ export function HomeScrollRestore() {
       restore();
       restoreY = null;
       try {
-        sessionStorage.removeItem(KEY);
+        sessionStorage.removeItem(keyOf(id));
       } catch {}
     }, 120);
     return () => {
@@ -51,6 +52,6 @@ export function HomeScrollRestore() {
       clearTimeout(timer);
       restoreY = null;
     };
-  }, []);
+  }, [id]);
   return null;
 }
